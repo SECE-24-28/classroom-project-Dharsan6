@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wall of Spideys</title>
+  <style>
+    :root{
+      --gap: 12px;
+      --card-bg: #111;
+      --shadow: 0 6px 18px rgba(255,0,0,0.25);
+      --radius: 14px;
+    }
+
+    *{box-sizing: border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:black url('https://i.pinimg.com/originals/35/0e/50/350e502ae79e927651c01fb9b31c8b6d.jpg') center/cover fixed;
+      padding:28px;
+      color:white;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .wrap{
+      max-width:980px;
+      margin:0 auto;
+      backdrop-filter: blur(4px);
+      padding:10px 0;
+    }
+h1 {
+  background-image: url("https://media.istockphoto.com/id/1147719513/photo/spider.jpg?s=612x612&w=0&k=20&c=-DOMH_fjOweTYpv1PnkYJPuKFOnl4SO_RhQvDEB_DLY=");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  padding: 20px 0;
+  text-align: center;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px rgba(0,0,0,0.8);
+  margin: 0 0 40px 0;   /* <--- THIS adds space below */
+}
+
+
+    .gallery{
+      display:flex;
+      flex-wrap:wrap;
+      gap:var(--gap);
+    }
+
+    .tile{
+      flex: 1 1 calc((100% - (var(--gap) * 2)) / 3);
+      aspect-ratio: 1 / 1;
+      background:var(--card-bg);
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      display:block;
+      position:relative;
+      cursor:pointer;
+      transition:transform .22s ease, box-shadow .22s ease;
+      border:2px solid red;
+    }
+
+    .tile img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      vertical-align:middle;
+      filter:brightness(0.9) contrast(1.1);
+    }
+
+    .tile:hover{
+      transform:translateY(-6px) scale(1.03);
+      box-shadow:0 0 25px red;
+      border-color:#ff3333;
+    }
+
+    @media (max-width:760px){ .tile{ flex-basis: calc((100% - var(--gap)) / 2); } }
+    @media (max-width:420px){ .tile{ flex-basis:100%; } }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Wall of Spideys</h1>
+
+    <div class="gallery" aria-label="spidey gallery">
+
+      <a class="tile" href="#"><img src="https://i.pinimg.com/1200x/71/31/a4/7131a41de28128b2e3deafcab0f03879.jpg" alt="Tobey Maguire"></a>
+
+      <a class="tile" href="#"><img src="https://i.pinimg.com/1200x/99/5b/b7/995bb7500d29ae38068d57b0976dfb7d.jpg" alt="Andrew Garfield"></a>
+
+      <a class="tile" href="#"><img src="https://variety.com/wp-content/uploads/2017/02/spidermanavengersdowney.jpg?w=1000&h=667&crop=1" alt="Tom Holland"></a>
+
+      <a class="tile" href="#"><img src="https://i.pinimg.com/736x/a2/ff/b2/a2ffb25cad96f6def5955ccdedaa97f2.jpg" alt="Ultimate Spidey"></a>
+
+      <a class="tile" href="#"><img src="https://i.pinimg.com/1200x/f8/f9/5b/f8f95bb5b7841c131696aaccf9de76a8.jpg" alt="Miles Morales"></a>
+
+      <a class="tile" href="#"><img src="https://i.pinimg.com/1200x/92/19/64/92196430c3b8b9941a83617db60efac7.jpg" alt="Miguel O'Hara"></a>
+
+      <a class="tile" href="#"><img src="https://i.pinimg.com/1200x/3e/62/44/3e624476354379651ee7767168865819.jpg" alt="Bully Maguire"></a>
+
+      <a class="tile" href="#"><img src="https://i.pinimg.com/1200x/ac/91/f5/ac91f5d7755a0ec1167385e1c665d707.jpg" alt="Spider-Gwen"></a>
+
+      <a class="tile" href="#"><img src="https://m.media-amazon.com/images/I/61qmI354wES._AC_UF894,1000_QL80_.jpg" alt="Insomniac Spider-Man"></a>
+
+    </div>
+  </div>
+
+</body>
+</html>
